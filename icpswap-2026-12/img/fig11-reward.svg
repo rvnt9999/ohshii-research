@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img">
+<rect x="0" y="0" width="960" height="460" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="32" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#656d76" font-weight="400" text-anchor="start">Requested reward</text>
+<text x="32" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="38" fill="#1f2328" font-weight="700" text-anchor="start">5,000 ICP</text>
+<text x="32" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#656d76" font-weight="400" text-anchor="start">Indicative value: $7,500</text>
+<text x="32" y="168" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" font-weight="600" text-anchor="start">Comparison with the cumulative scenario</text>
+<text x="32" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" font-weight="400" text-anchor="start">OhShii Labs request</text>
+<text x="928" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" font-weight="700" text-anchor="end">$7,500</text>
+<rect x="32" y="214" width="896" height="18" rx="5" fill="#eef0f3"/>
+<rect x="32" y="214" width="448.0" height="18" rx="5" fill="#4a7fe0"/>
+<text x="32" y="264" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" font-weight="400" text-anchor="start">10% of the cumulative scenario ($150,000)</text>
+<text x="928" y="264" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" font-weight="700" text-anchor="end">$15,000</text>
+<rect x="32" y="274" width="896" height="18" rx="5" fill="#eef0f3"/>
+<rect x="32" y="274" width="896.0" height="18" rx="5" fill="#d99a2b"/>
+<line x1="32" y1="324" x2="928" y2="324" stroke="#d0d7de" stroke-width="1"/>
+<text x="32" y="360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#656d76" font-weight="400" text-anchor="start">Reward / cumulative scenario</text>
+<text x="32" y="394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" fill="#4a7fe0" font-weight="700" text-anchor="start">5%</text>
+<text x="500" y="360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#656d76" font-weight="400" text-anchor="start">DeFi reference considered</text>
+<text x="500" y="394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" fill="#1f2328" font-weight="700" text-anchor="start">10%</text>
+<text x="32" y="428" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#656d76" font-weight="400" text-anchor="start">Provisional values calculated with ICP at 1.50 USD. The $495,000 with higher economic barriers is excluded from the reward calculation.</text>
+</svg>

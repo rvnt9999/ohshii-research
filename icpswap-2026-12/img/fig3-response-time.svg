@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img">
+<rect x="0" y="0" width="960" height="300" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="32" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" fill="#1f2328" font-weight="700" text-anchor="start">17 hours and 58 minutes</text>
+<text x="32" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#656d76" font-weight="400" text-anchor="start">From discovery to the second fix</text>
+<line x1="32" y1="116" x2="928" y2="116" stroke="#d0d7de" stroke-width="1"/>
+<text x="32" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#656d76" font-weight="400" text-anchor="start">Pools analyzed on mainnet</text>
+<text x="32" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="36" fill="#1f2328" font-weight="700" text-anchor="start">841</text>
+<text x="500" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#656d76" font-weight="400" text-anchor="start">Evidence of exploitation</text>
+<text x="500" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="36" fill="#249e7d" font-weight="700" text-anchor="start">0</text>
+<text x="32" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#656d76" font-weight="400" text-anchor="start">The second report concerns a vulnerability distinct from the first. The 17 hours and 58 minutes refer to the fix of the main vulnerability.</text>
+</svg>

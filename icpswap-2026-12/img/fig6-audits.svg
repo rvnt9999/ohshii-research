@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250" role="img">
+<rect x="0" y="0" width="960" height="250" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="32" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#656d76" font-weight="400" text-anchor="start">Public reports</text>
+<text x="32" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" fill="#1f2328" font-weight="700" text-anchor="start">4</text>
+<text x="500" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#656d76" font-weight="400" text-anchor="start">Vulnerable commits analyzed</text>
+<text x="500" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" fill="#d9534f" font-weight="700" text-anchor="start">10/10</text>
+<line x1="32" y1="150" x2="928" y2="150" stroke="#d0d7de" stroke-width="1"/>
+<text x="32" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#656d76" font-weight="400" text-anchor="start">Independent analysis by OhShii Labs of the commits listed in Beosin&#x27;s public reports. The presence of the vulnerable code does not imply</text>
+<text x="32" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#656d76" font-weight="400" text-anchor="start">that every function was within the scope of each audit.</text>
+</svg>

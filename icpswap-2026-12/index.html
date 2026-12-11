@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICPSwap: a vulnerability with up to 13 times larger exposure than the December attack</title>
+<meta name="description" content="OhShii Labs: a critical vulnerability in ICPSwap v3 pools, found before the pools reopened, fixed and independently verified.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<article>
+
+<h1>ICPSwap: a vulnerability with up to 13 times larger exposure than the December attack</h1>
+<p class="byline">OhShii Labs | December 11, 2026</p>
+
+<p class="lead">Until today we could not talk about this. On December 7 we privately reported a critical vulnerability to ICPSwap, and we agreed with the team to keep every detail confidential until the fix was running on all 577 pools they had planned to upgrade, out of 927. Publishing earlier would have shown attackers exactly where to look while user funds were still exposed.</p>
+
+<p class="lead">The other 350 pools were never part of the upgrade: the ICPSwap team decided from the start, for its own reasons, to leave them closed, and they remain closed today. On December 10 ICPSwap's DAO executed the proposals that upgraded the 577 pools, and our own check confirmed that every one of them runs the fix. This is the full account, including what we could not say until now.</p>
+
+<h2>Two different vulnerabilities, a risk for the whole ecosystem</h2>
+
+<p>In the first days of December, ICPSwap suffered an attack that caused the loss of about 6,000 ICP. Following the incident, the team suspended the operation of all pools to allow the analysis of the problem and its fix.</p>
+
+<p>Just as ICPSwap was preparing to reactivate withdrawals, we identified a second vulnerability, completely distinct from the one used in the attack, but with potentially much more serious economic consequences.</p>
+
+<p>Our analyses indicate that about $70,000 of liquidity was exposed to relatively accessible exploitation, a figure that could have reached $150,000 in a chained-attack scenario.</p>
+
+<p>We are therefore talking about an exposure between 6 and 13 times greater than the loss of the attack ICPSwap had just suffered, valued at the prices of December 7. A further $495,000 of liquidity was affected by the vulnerability, although with significantly higher economic barriers to exploitation.</p>
+
+<p>These figures use the TVL reported by ICPSwap's public API, which also values small tokens at their listed price. Counting only the ICP and ck-tokens (ckBTC, ckETH, ckUSDC, ckUSDT) actually held in those pools, the exposure was about $21,000 directly accessible and about $54,000 in the chained scenario: still between about 2 and 5 times the loss of the attack.</p>
+
+<figure><img src="img/fig1-damage-vs-exposure.svg" alt="ICPSwap, December 2026: loss from the previous attack, 6,000 ICP (about $11,760), versus estimated cumulative exposure, $150,000 (about 76,530 ICP)"></figure>
+
+<p>Fortunately, we identified the problem before the pools reopened and, from the checks carried out on mainnet, no evidence emerged that anyone had already exploited it.</p>
+
+<p>The vulnerability has been fixed, the code of the fix is public, and we independently verified the match between the source code and the module deployed on mainnet.</p>
+
+<p>There is, however, a link between the work OhShii Labs had already done on ICPSwap and the attack of the first days of December.</p>
+
+<p>To understand it, we need to go back a couple of months.</p>
+
+<h2>1. Our first report, in October</h2>
+
+<p>On October 2 we privately reported to the ICPSwap team an anomalous behavior of the protocol: a swap through a price range with no liquidity could be accepted, changing the pool's price without any actual exchange of tokens taking place.</p>
+
+<p>The next day we also sent the patches and the related tests, developed on version 3.7.0.</p>
+
+<p>At the time we had analyzed the problem mainly in the context of newly created pools, before the initial liquidity was added. It was in fact in that circumstance that the anomalous behavior interfered with our token launch system.</p>
+
+<p>Two months later, the attack suffered by ICPSwap was based on the same fundamental mechanism, used however in a different context from the one we had documented.</p>
+
+<figure><img src="img/fig2-october-december.svg" alt="October and December: the link. The vulnerability discovered by OhShii Labs on December 7, instead, concerns another part of the protocol."></figure>
+
+<p>We do not report this circumstance to assign responsibility in hindsight. We too, in October, had not identified all the possible implications of that behavior.</p>
+
+<p>An anomaly apparently limited to the creation of new pools can easily be considered less urgent than other problems of a complex protocol.</p>
+
+<p>The December attack shows, however, how important it is to look deeper even into those behaviors that, at first analysis, seem to have limited economic consequences.</p>
+
+<p>We verified the fix introduced by ICPSwap after the incident: a swap that returns no tokens is now rejected. This specific component of the problem has been resolved.</p>
+
+<h2>2. The discovery of December 7</h2>
+
+<p>On December 7, at 6:30 AM UTC, we were analyzing the code of ICPSwap v3 for an integration of ours when we came across a problem in the management of liquidity positions.</p>
+
+<p>The vulnerability was present both in the most recent public version, 3.7.8, and in version 3.7.3 running on mainnet.</p>
+
+<p>Under certain conditions, the protocol could account for liquidity that had never actually been deposited, potentially allowing the funds belonging to the other liquidity providers to be taken.</p>
+
+<p>The timing of the discovery was particularly important: ICPSwap was preparing to reactivate the withdrawal function, but the vulnerability also affected operations that could be relevant during a partial reopening of the protocol.</p>
+
+<p>Suspending swaps alone, therefore, would not necessarily have been enough to protect all the funds.</p>
+
+<p>We reproduced the problem in an isolated test environment, using ICPSwap's original code and tokens with no economic value.</p>
+
+<p>At 9:19 AM UTC, once the private reporting channel on GitHub was made available, we sent our Security Advisory.</p>
+
+<p>Once contact was established, the ICPSwap team responded within a few hours, developing a first fix, version 3.7.9, and installing it on two pools.</p>
+
+<p>During the subsequent checks, however, we found that the first fix was partial: a position inflated before the upgrade could still take the real liquidity of its own price range through a partial removal. The first fix did not handle this case.</p>
+
+<p>We reported this problem too on the same day, while in parallel we were conducting an analysis of the 841 pools listed on mainnet.</p>
+
+<p>We found no evidence of a previous exploitation of the vulnerability.</p>
+
+<p>Late in the evening of December 7 we also sent a second private report, this time concerning the addition of liquidity. It is a vulnerability of lower severity, relevant at the moment trading is reactivated.</p>
+
+<p>ICPSwap acknowledged the problem and has planned to include its fix in the version intended for the reopening of trading.</p>
+
+<p>At 12:28 AM UTC on December 8, version 3.7.10 was released, which also resolved the residual problem identified during our checks.</p>
+
+<figure><img src="img/fig3-response-time.svg" alt="17 hours and 58 minutes from discovery to the second fix. Pools analyzed on mainnet: 841. Evidence of exploitation: 0."></figure>
+
+<p>Between December 9 and 10 the source code was made public. Initially, the tag of the new version still pointed to the previous code, an inconsistency that we reported and that the team corrected within a few hours.</p>
+
+<p>On December 10 ICPSwap's DAO executed two proposals: the first batch of pools at 12:17 PM UTC (proposal 965) and all the remaining ones at 2:58 PM UTC (proposal 966). The upgraded pools came back with only the withdrawal function active. All 577 pools that ICPSwap planned to upgrade now run version 3.7.10. The other 350 pools remain closed.</p>
+
+<h2>3. The vulnerability: when the protocol recognizes liquidity that does not exist</h2>
+
+<p>To understand the seriousness of the problem it is not necessary to know in detail how ICPSwap's smart contracts work.</p>
+
+<p>When a user adds liquidity to a pool, the protocol records a position that represents their contribution. When they decide to remove it, a series of calculations determines the amount of tokens due to them.</p>
+
+<p>The whole system is based on a fundamental principle: the value recognized to users must be consistent with the funds actually deposited and with the legitimate changes of their position.</p>
+
+<p>The vulnerability we identified compromised exactly this principle.</p>
+
+<p>One of the operations involved the conversion of a numeric value into a 128-bit signed integer. The absence of an adequate check on the numeric limits allowed certain values to be interpreted in a way completely different from the one intended by the protocol.</p>
+
+<p>The phenomenon is known as <em>integer overflow</em> and, specifically, as <em>wraparound</em>.</p>
+
+<p>In a traditional application, an arithmetic error can produce a wrong mathematical result. In a financial protocol, the same error can turn into a solvency problem.</p>
+
+<p>In the case of ICPSwap, the protocol could recognize a liquidity position without the corresponding real backing, attributing to a user a credit that should not have existed.</p>
+
+<figure><img src="img/fig4-accounting-principle.svg" alt="The compromised accounting principle: in normal operation the withdrawal rights match the funds in the pool; with the vulnerability an anomalous credit exceeds them."></figure>
+
+<p>The risk therefore did not concern only the position of the user who generated the anomalous state, but also the funds deposited by the other participants in the pool.</p>
+
+<p>The possibility of actually exploiting the problem was, however, conditioned by some token availability requirements, which varied significantly from one pool to another. This distinction is fundamental to understand the real economic scope of the vulnerability.</p>
+
+<p>The error was present in all the public versions we analyzed, from v3.2.0, the oldest public tag, up to v3.7.8.</p>
+
+<p>It was not, therefore, a regression introduced by the latest updates. It was a problem that had remained in the code for years.</p>
+
+<h2>4. How much capital was really at risk?</h2>
+
+<p>When analyzing a vulnerability in a DeFi protocol, one of the most common mistakes is to consider the entire value of the deposited funds as an immediately realizable potential loss.</p>
+
+<p>A pool can be vulnerable from a technical point of view, but hard to exploit from an economic point of view.</p>
+
+<p>For this reason we analyzed the data available through ICPSwap's public APIs on December 7, trying to distinguish the theoretically exposed liquidity from the liquidity concretely accessible to an attacker.</p>
+
+<p>The analysis identified three different levels of exposure.</p>
+
+<figure><img src="img/fig5-exposure.svg" alt="Economic exposure, snapshot of December 7, 2026: $70,000 directly accessible (45 pools), $150,000 estimated cumulative (about 120 pools), $495,000 further liquidity affected (173 pools)."></figure>
+
+<h3>Directly accessible exposure</h3>
+
+<p>The first group included about 45 pools, for a total value of $70,000, in which the economic conditions needed to exploit the vulnerability were relatively accessible.</p>
+
+<p>Even considering only this scenario, the exposure would have been about six times the loss of the attack of the first days of December.</p>
+
+<h3>Cumulative exposure</h3>
+
+<p>Considering chained-attack scenarios and the possibility of reinvesting the capital obtained, the cumulative estimate rose to about $150,000, spread over a total of about 120 pools.</p>
+
+<p>This figure represents the main economic reference of our analysis.</p>
+
+<h3>Liquidity with higher economic barriers</h3>
+
+<p>Another 173 pools, holding in total about $495,000, presented economic conditions much less favorable to exploitation.</p>
+
+<p>For several tokens, including ICS, PANDA and MAPTF, the cost needed to meet the conditions of the attack would have been higher than the value of the recoverable liquidity.</p>
+
+<p>The presence of the vulnerability therefore did not automatically imply that all the capital was economically accessible.</p>
+
+<p>It is important to point out that our estimates were made using market prices, without considering slippage and without checking the amount of tokens actually purchasable on the market.</p>
+
+<p>The $150,000 must therefore be interpreted as an estimated upper bound for the economic scenario analyzed, not as a certain loss or an amount actually taken.</p>
+
+<p>The same applies to the API's TVL itself. Counting only the ICP and ck-tokens actually held in the pools, the directly accessible exposure was about $21,000 and the cumulative one about $54,000.</p>
+
+<h2>5. A vulnerability that remained in the code despite several professional audits</h2>
+
+<p>The code of ICPSwap's pools had already been audited by Beosin, a company specialized in blockchain security.</p>
+
+<p>A first audit cycle, started in December 2023 and updated until May 2025, produced three public reports. A further audit, with a narrower scope, was conducted in November 2025.</p>
+
+<p>We retrieved and checked all ten commits cited in these documents.</p>
+
+<p>The vulnerability was present in each of them.</p>
+
+<figure><img src="img/fig6-audits.svg" alt="Public reports: 4. Vulnerable commits analyzed: 10/10."></figure>
+
+<p>There is a particularly interesting detail.</p>
+
+<p>The first audit had examined the same file in which we identified the vulnerability and had even reported a similar numeric conversion problem, in another part of the liquidity management logic.</p>
+
+<p>ICPSwap had fixed the problem highlighted by Beosin, while the one we identified in December had remained in the code.</p>
+
+<p>This does not mean that the previous audits were without value. It shows, rather, how difficult it is to identify all the possible interactions between arithmetic operations, protocol states and market conditions.</p>
+
+<p>An apparently harmless numeric conversion can have radically different consequences depending on the context in which it is used.</p>
+
+<p>Professional audits remain a fundamental security tool, but they inevitably have limits of time and scope.</p>
+
+<p>The fact that a protocol has undergone several audits should never be interpreted as a definitive guarantee of the absence of vulnerabilities.</p>
+
+<p>Independent and continuous review of the code represents a further level of protection, complementary to traditional audits.</p>
+
+<p>Beosin's reports can be consulted in the <code>audits/</code> directory of ICPSwap's public repository.</p>
+
+<h2>6. Why the first fix was not enough</h2>
+
+<p>ICPSwap addressed the problem through two successive updates.</p>
+
+<p>Version 3.7.9 introduced checks on the limits of liquidity changes and on the consistency of the numeric values used during add and remove operations.</p>
+
+<p>The fix acted on the mechanism that allowed the anomalous state to be generated.</p>
+
+<p>Our tests, however, showed that it did not adequately protect against all the anomalous states that could have been generated before the update.</p>
+
+<p>The distinction is important.</p>
+
+<p>Preventing a vulnerability from being used to create new anomalous positions does not necessarily mean preventing any already existing positions from producing economic consequences after the update.</p>
+
+<p>The residual problem was relevant also in the mode that allowed only withdrawals.</p>
+
+<p>Concretely: version 3.7.9 stopped anyone from creating a new inflated position, but a position inflated before the upgrade could still take the real liquidity of its own price range with a partial removal, and withdraw-only mode allows removals. We noticed it while testing 3.7.9 and reported it to the team the same day, with our measurement.</p>
+
+<p>The team introduced further checks in version 3.7.10, which freezes any position that holds more than its range, resolving this scenario as well. This concerns liquidity positions, and it is unrelated to the balances affected by the first exploit.</p>
+
+<figure><img src="img/fig7-two-stage-fix.svg" alt="A two-stage fix: 3.7.8 vulnerable, 3.7.9 partial fix, 3.7.10 verified fix."></figure>
+
+<p>It is one of the aspects we consider most significant of the work done.</p>
+
+<p>Our activity did not end with sending the initial report. We continued to verify the changes made by the team until all the scenarios related to the main vulnerability we had identified turned out to be handled correctly.</p>
+
+<p>In a financial protocol, verifying a patch is as important as identifying the problem that patch is supposed to solve.</p>
+
+<h2>7. We did not limit ourselves to verifying the source code</h2>
+
+<p>An update published on GitHub does not prove, by itself, that the same code is actually running on the blockchain.</p>
+
+<p>For this reason we carried out several levels of verification.</p>
+
+<p>First of all we reproduced the vulnerability using the public, unmodified code of version 3.7.8, inside an isolated local network and using only test tokens.</p>
+
+<p>Then we independently compiled versions 3.7.9 and 3.7.10, in an offline environment and with a toolchain of fixed versions, so as to guarantee the reproducibility of the results.</p>
+
+<p>We ran the tests again on the fixed versions, including those that had shown the incompleteness of the first patch.</p>
+
+<p>Finally, we compared the WASM module obtained from our compilation of version 3.7.10 with the one installed by ICPSwap's factory on mainnet.</p>
+
+<p>The two modules turned out to be identical, byte for byte.</p>
+
+<figure><img src="img/fig8-source-to-mainnet.svg" alt="From source code to mainnet. SHA-256 of the verified module: e120edd0da55cd416a3d65d04e81df48b5388d2f28e25f346645795d0b35b75b"></figure>
+
+<p class="hash"><code>e120edd0da55cd416a3d65d04e81df48b5388d2f28e25f346645795d0b35b75b</code></p>
+
+<p>We also verified that the source published by ICPSwap, corresponding to the tag v3.7.10 and to commit <code>5975bb2</code>, was identical to the one used during our tests.</p>
+
+<p>The new version passed all the tests related to the main vulnerability reported.</p>
+
+<p>On December 11 we finally checked all 577 upgraded pools, verifying that every one of them uses exactly the module we had compiled and analyzed.</p>
+
+<p>This allowed us to verify not only the correctness of the patch with respect to the cases identified, but also its actual deployment on the upgraded pools.</p>
+
+<h2>8. Had anyone already exploited the vulnerability?</h2>
+
+<p>The discovery of a vulnerability present for several years inevitably raises a question: could someone have identified it before us?</p>
+
+<p>To look for an answer we analyzed the state of the 841 pools listed on ICPSwap's mainnet, using only anonymous, read-only queries.</p>
+
+<p>Our activity on mainnet did not involve changes to the pools, the creation of anomalous positions or the movement of users' funds.</p>
+
+<p>We did not identify positions or price ranges with accounting anomalies attributable to the exploitation of the vulnerability.</p>
+
+<figure><img src="img/fig9-mainnet-analysis.svg" alt="Independent mainnet analysis: 841 pools analyzed, 0 anomalies attributable to exploitation detected."></figure>
+
+<p>Of course, the absence of evidence is not equivalent to the absolute proof that an event never happened.</p>
+
+<p>We can, however, state that our checks did not show a previous exploitation of the problem.</p>
+
+<p>Considering the potential economic consequences and the fact that the vulnerability had remained in the code for years, this represents a particularly positive result for ICPSwap's users.</p>
+
+<h2>9. What it means for users and developers</h2>
+
+<p>For the liquidity providers of the upgraded pools, no specific action is needed in relation to the main vulnerability described in this article.</p>
+
+<p>For developers who use ICPSwap's source code to create or integrate new pools, we recommend instead using at least version 3.7.10, verifying the match with commit <code>5975bb2</code>.</p>
+
+<p>It is important to remember that, between December 9 and 10, the tag of version 3.7.10 pointed for a few hours to the previous code. Anyone who downloaded the source during that interval should therefore download it again and verify the version actually used.</p>
+
+<p>The fix of this vulnerability must also not be confused with an overall certification of the protocol's security or with the conclusion of the checks related to the reactivation of trading.</p>
+
+<p>During the progressive upgrade of the pools, temporary inconsistencies may occur between the actual state of the canisters and the one shown by the web interface.</p>
+
+<p>Finally, we recommend paying particular attention to any private messages containing links for alleged refunds, position migrations or fund recovery procedures.</p>
+
+<h2>10. Our reward request</h2>
+
+<p>Independent security research requires time, skills, computational resources and verification work that often continues well beyond the initial discovery of a vulnerability.</p>
+
+<p>In the case of ICPSwap, our contribution covered several phases of the process.</p>
+
+<figure><img src="img/fig10-contribution.svg" alt="The contribution of OhShii Labs: independent discovery, reproduction and responsible reporting, verification of the first patch, economic exposure analysis, mainnet analysis, historical audit analysis, independent build verification, deployment verification."></figure>
+
+<p>To these activities is added the second vulnerability reported privately on December 7, of lower severity, which will have to be addressed in relation to the reactivation of trading.</p>
+
+<p>ICPSwap does not currently have a formalized bug bounty program. There is therefore no rule that establishes in advance what compensation should be recognized for the discovery and responsible reporting of a vulnerability of this severity.</p>
+
+<p>For this reason we decided to make our request public, so that both the ICPSwap team and ICS holders can evaluate it on the basis of the work done, the technical evidence and the economic risk identified.</p>
+
+<p>A criterion used by several bug bounty programs in DeFi provides, for certain critical vulnerabilities, a reward equal to 10% of the funds directly at risk.</p>
+
+<p>It is not a universal rule nor a contractual obligation for ICPSwap, but it represents a useful reference to evaluate the size of our request.</p>
+
+<p>Applied to the $150,000 estimated in the cumulative scenario, it gives $15,000.</p>
+
+<p>Our request is 5,000 ICP, equivalent to about $7,500 at the market price on the day of publication: about 5% of the $150,000, half of the 10% reference.</p>
+
+<figure><img src="img/fig11-reward.svg" alt="Requested reward: 5,000 ICP, indicative value $7,500, compared with 10% of the $150,000 cumulative scenario, $15,000. Reward over cumulative scenario: 5%."></figure>
+
+<p>We chose not to use as a reference for the reward the further $495,000 of liquidity affected by the vulnerability, precisely because we believe it would be unfair to give the same economic weight to pools with significantly different exploitability conditions.</p>
+
+<p>Our request instead takes into account the exposure estimated in the most economically significant scenarios and the whole work of research, verification and collaboration carried out.</p>
+
+<p>We also believe that recognizing the value of this kind of activity is in the interest of the whole ecosystem.</p>
+
+<p>A system in which independent research is adequately valued encourages other developers and researchers to invest time in the security of protocols and to responsibly report any vulnerabilities.</p>
+
+<h2>11. Proposed payment methods</h2>
+
+<p>We do not consider it necessary to impose a particular payment method on the team. We are open to evaluating different solutions.</p>
+
+<h3>Direct payment by the team</h3>
+
+<p>The reward does not necessarily have to come from the DAO treasury.</p>
+
+<p>The ICPSwap team can decide to pay it directly, without involving the governance system.</p>
+
+<p>If instead the use of treasury funds through an SNS proposal is chosen, we are in favor of this article being attached to the proposal, so that governance participants have the information needed to cast their vote.</p>
+
+<h3>Partial payment in ICS</h3>
+
+<p>We are willing to accept part of the reward in ICS, subject to the reactivation of trading.</p>
+
+<p>In this case, we propose the immediate payment of 2,500 ICP and the subsequent payment of an amount of ICS equivalent to 2,500 ICP, determined on the basis of the market price on the day trading is reactivated.</p>
+
+<p>The second payment must take place on the same day.</p>
+
+<p>If trading is not reactivated by January 31, 2027, the remaining part must be paid in ICP.</p>
+
+<h3>Payment entirely in ICP if trading does not reopen</h3>
+
+<p>If ICPSwap does not intend to reactivate trading, we ask that the whole amount be paid in ICP, since there is no market on which to determine a reliable value for ICS.</p>
+
+<figure><img src="img/fig12-payment-options.svg" alt="Overall economic proposal: 5,000 ICP. Option A: payment entirely in ICP, 5,000 ICP. Option B: mixed payment, 2,500 ICP immediate and 2,500 ICP deferred, paid in ICS."></figure>
+
+<h3>Context, and what comes first</h3>
+
+<p>To put the amount in proportion: ICPSwap's team is funded by the DAO through public SNS proposals. For April 2026 to March 2027 the DAO approved a budget of 60,000 ICP (proposals 874 and 881), about 5,000 ICP a month. Since 2024, the operating budgets approved this way add up to about 345,600 ICP. Our request is about one month of that budget. We mention it only for scale: these are public numbers, and we are not judging how the team is paid.</p>
+
+<p>We also know that ICPSwap still has to make good the users hit by the first exploit. That comes first, and we would not want our request to delay it. If paying now is hard, we are open to other forms: monthly instalments, a later date, or a different split between ICP and ICS. Tell us what works and we will find a way.</p>
+
+<p>We have also offered to help ICPSwap with the analysis behind the reimbursement.</p>
+
+<p>At the time of writing this article, ICPSwap has not yet communicated a final decision on our request.</p>
+
+<p>We asked the team to respond within seven days and we will update this article when we receive an answer.</p>
+
+<h3>Why we ask, and what we never asked</h3>
+
+<p>For readers who do not follow security work, a word on how this works.</p>
+
+<p>We reported everything to ICPSwap privately and unconditionally: the October mechanism with patches and tests, the December bug, the gap in the first fix, and the list of pools whose balances did not match their ledgers. We never asked for anything in exchange for a report, we never set a condition, and we never tied publication to a payment. We raised the reward only after the fix was live on every upgraded pool, in a separate message.</p>
+
+<p>Paying for this kind of work is normal in security. It is what bug bounty programs exist for: whoever finds a bug like this can report it or use it, and a fair reward makes reporting the obvious choice. The 6,000 ICP lost in early December show what it costs when a bug is found by someone who does not report it.</p>
+
+<p>If ICPSwap says no, nothing changes. This article goes out the same way, and we will keep reporting what we find, to ICPSwap and to every other project on the Internet Computer.</p>
+
+<p>Payment account:</p>
+<ul class="ids">
+<li>Principal ID: <code>yxxq7-fwktf-ajnc6-j5dst-qbbyz-2xnob-os25q-ae445-3eta3-k3g7q-yae</code></li>
+<li>Account ID: <code>0feb9221ed512ff984335337f197596ff4a58108d928f1cadece5fc67403279b</code></li>
+</ul>
+
+<h2>12. Acknowledgments and final considerations</h2>
+
+<p>We wish to thank the ICPSwap team for the availability and transparency shown once the technical discussion began, at a particularly difficult moment for the project.</p>
+
+<p>Within less than twenty-four hours of the discovery of the vulnerability, the team developed two updates, took our further observations into account and fixed all the scenarios we had identified in relation to the first report.</p>
+
+<p>It also made the code public, allowing us to independently verify the match between what was developed and what was deployed on mainnet.</p>
+
+<p>We believe this episode highlights the value of collaboration between developers, independent researchers and projects in the ecosystem.</p>
+
+<p>The security of a protocol is not a result achieved once and for all through an audit. It is a continuous process, which requires skills, independent verification, resources and the willingness to question even code considered reliable for years.</p>
+
+<p>The fact that this vulnerability remained in the code despite several professional audits should make the whole ecosystem reflect, not only ICPSwap.</p>
+
+<p>In this case, an independent review conducted as part of the development of another application made it possible to identify a critical vulnerability exactly when the protocol was preparing to become operational again.</p>
+
+<p>A problem that could have caused losses significantly greater than those of the previous attack was identified and fixed before our checks detected any economic consequences for users.</p>
+
+<p>This is the difference between a vulnerability discovered by a researcher who chooses to report it responsibly and the same vulnerability discovered by someone intent on exploiting it.</p>
+
+<p>And this is why we consider it fundamental to keep investing in independent security research on the Internet Computer.</p>
+
+<p>Finally, we wish ICPSwap a quick return to full operation, and to come back stronger than before. The Internet Computer needs a solid exchange, and we will be glad to help where we can.</p>
+
+<footer>
+<p class="sign"><strong>OhShii Labs</strong></p>
+<p class="muted">Independent development &amp; security research on the Internet Computer.</p>
+</footer>
+
+</article>
+</main>
+</body>
+</html>

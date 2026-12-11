@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" role="img">
+<rect x="0" y="0" width="960" height="530" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="32" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#1f2328" font-weight="700" text-anchor="start">A two-stage fix</text>
+<text x="32" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#656d76" font-weight="400" text-anchor="start">Comparison for the main vulnerability reported by OhShii Labs</text>
+<text x="32" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#656d76" font-weight="600" text-anchor="start">Protection</text>
+<text x="560" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#656d76" font-weight="600" text-anchor="middle">3.7.8</text>
+<text x="690" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#656d76" font-weight="600" text-anchor="middle">3.7.9</text>
+<text x="820" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#656d76" font-weight="600" text-anchor="middle">3.7.10</text>
+<line x1="32" y1="134" x2="928" y2="134" stroke="#d0d7de" stroke-width="1"/>
+<text x="32" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">Prevention of new anomalous positions</text>
+<text x="560" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#d9534f" font-weight="700" text-anchor="middle">✗</text>
+<text x="690" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#249e7d" font-weight="700" text-anchor="middle">✓</text>
+<text x="820" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#249e7d" font-weight="700" text-anchor="middle">✓</text>
+<line x1="32" y1="184" x2="928" y2="184" stroke="#d0d7de" stroke-width="1"/>
+<text x="32" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">Handling of pre-existing anomalous states</text>
+<text x="560" y="212" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#d9534f" font-weight="700" text-anchor="middle">✗</text>
+<text x="690" y="212" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#d9534f" font-weight="700" text-anchor="middle">✗</text>
+<text x="820" y="212" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#249e7d" font-weight="700" text-anchor="middle">✓</text>
+<line x1="32" y1="234" x2="928" y2="234" stroke="#d0d7de" stroke-width="1"/>
+<text x="32" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" font-weight="400" text-anchor="start">Passes all our tests on the vulnerability</text>
+<text x="560" y="262" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#d9534f" font-weight="700" text-anchor="middle">✗</text>
+<text x="690" y="262" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#d9534f" font-weight="700" text-anchor="middle">✗</text>
+<text x="820" y="262" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#249e7d" font-weight="700" text-anchor="middle">✓</text>
+<rect x="32" y="330" width="290" height="166" rx="10" fill="#ffffff" stroke="#d9534f" stroke-width="2"/>
+<text x="52" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#1f2328" font-weight="700" text-anchor="start">v3.7.8</text>
+<text x="52" y="394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#d9534f" font-weight="700" text-anchor="start">Vulnerable</text>
+<text x="52" y="428" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#656d76" font-weight="400" text-anchor="start">Insufficient numeric checks.</text>
+<rect x="334" y="330" width="290" height="166" rx="10" fill="#ffffff" stroke="#d99a2b" stroke-width="2"/>
+<text x="354" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#1f2328" font-weight="700" text-anchor="start">v3.7.9</text>
+<text x="354" y="394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#d99a2b" font-weight="700" text-anchor="start">Partial fix</text>
+<text x="354" y="428" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#656d76" font-weight="400" text-anchor="start">Prevents the generation of new</text>
+<text x="354" y="446" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#656d76" font-weight="400" text-anchor="start">anomalous states.</text>
+<rect x="636" y="330" width="290" height="166" rx="10" fill="#ffffff" stroke="#249e7d" stroke-width="2"/>
+<text x="656" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#1f2328" font-weight="700" text-anchor="start">v3.7.10</text>
+<text x="656" y="394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#249e7d" font-weight="700" text-anchor="start">Verified fix</text>
+<text x="656" y="428" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#656d76" font-weight="400" text-anchor="start">Protection extended to the</text>
+<text x="656" y="446" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#656d76" font-weight="400" text-anchor="start">residual scenario found during</text>
+<text x="656" y="464" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#656d76" font-weight="400" text-anchor="start">testing.</text>
+</svg>
